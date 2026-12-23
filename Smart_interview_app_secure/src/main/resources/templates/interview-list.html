@@ -1,0 +1,135 @@
+ <!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Interview List</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<a th:href="@{/adminDashboard}">⬅ Back</a>
+<h2>Interview List</h2>
+<table>
+
+<tr>
+<th>ID</th>
+<th>Candidate</th>
+<th>Date</th>
+<th>Time</th>
+<th>Interviewer</th>
+<th>Meeting Link</th>
+<th>Status</th>
+</tr>
+
+<tr th:each="i : ${interviews}">
+
+<td th:text="${i.id}"></td>
+<td th:text="${i.candidateName}"></td>
+<td th:text="${i.date}"></td>
+<td th:text="${i.time}"></td>
+<td th:text="${i.interviewer}"></td>
+
+<td>
+ <a th:if="${i.meetingLink != null}"
+               th:href="${i.meetingLink}"
+               target="_blank">
+                Join
+            </a>
+
+            <span th:if="${i.meetingLink == null}">
+                No Link
+            </span>
+</td>
+
+<td>
+<a th:href="@{/deleteInterview/{id}(id=${i.id})}" class="delete">
+Delete
+</a>
+</td>
+<td>
+<a th:href="@{/editInterview/{id}(id=${i.id})}" class="edit">
+Update
+</a>
+</td>
+
+
+<td th:text="${i.status}"></td>
+
+</tr>
+
+</table>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Management | Admin</title>
+    <!-- Importing a professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <header class="page-header">
+        <a th:href="@{/adminDashboard}" class="back-link">
+            <span class="icon">←</span> Back to Dashboard
+        </a>
+        <h1>Interview List</h1>
+    </header>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Schedule</th>
+                <th>Interviewer</th>
+                <th>Meeting</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${interviews}">
+                <td class="font-medium" th:text="${i.id}"></td>
+                <td class="font-bold" th:text="${i.candidateName}"></td>
+                <td>
+                    <div class="date-time">
+                        <span th:text="${i.date}"></span>
+                        <small th:text="${i.time}"></small>
+                    </div>
+                </td>
+                <td th:text="${i.interviewer}"></td>
+                <td>
+                    <a th:if="${i.meetingLink != null}"
+                       th:href="${i.meetingLink}"
+                       target="_blank"
+                       class="btn-join">Join</a>
+                    <span th:if="${i.meetingLink == null}" class="text-muted">No Link</span>
+                </td>
+                <td>
+                    <!-- Dynamic class for status coloring -->
+                    <span th:class="'status-badge ' + ${#strings.toLowerCase(i.status)}"
+                          th:text="${i.status}"></span>
+                </td>
+                <td class="actions">
+                    <a th:href="@{/editInterview/{id}(id=${i.id})}" class="btn-edit">Update</a>
+                    <a th:href="@{/deleteInterview/{id}(id=${i.id})}" class="btn-delete">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

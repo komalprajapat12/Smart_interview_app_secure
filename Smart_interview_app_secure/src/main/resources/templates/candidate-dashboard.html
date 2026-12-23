@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Candidate Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="dashboard-body">
+
+  <div class="navbar">
+    <h2>Smart Interview System</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+  <div class="schedule-container">
+<h2>Your Interview Schedule</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Interviewer</th>
+<th>Status</th>
+<th>Meeting Link</th>
+<th>result</th>
+</tr>
+
+<tr th:each="i : ${interviews}">
+
+<td th:text="${i.date}"></td>
+<td th:text="${i.time}"></td>
+<td th:text="${i.interviewer}"></td>
+<td th:text="${i.status}"></td>
+
+<td>
+<a th:href="${i.meetingLink}" target="_blank">
+Join Interview
+</a>
+</td>
+ <td>
+    <a th:href="@{/viewResult}" class="result-btn">
+        Check Result
+    </a>
+</td>
+</tr>
+
+</table>
+ </div>
+</body>
+</html>

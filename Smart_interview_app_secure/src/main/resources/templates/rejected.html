@@ -1,0 +1,53 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Rejected</title>
+</head>
+
+<body>
+
+<h1 style="color:red;">
+❌ We are Sorry!
+</h1>
+
+<p>Better luck next time. Keep improving 👍</p>
+
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Rejected</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="result-body">
+
+<div class="result-box rejected-box">
+
+<h1 class="result-title reject">
+❌ We are Sorry!
+</h1>
+
+<p class="result-message">
+
+You were <b>not selected</b> this time. <br>
+Better luck next time. Keep improving 👍
+
+</p>
+
+<a th:href="@{/}" class="result-btn">
+Try Again
+</a>
+
+</div>
+
+</body>
+
+</html>

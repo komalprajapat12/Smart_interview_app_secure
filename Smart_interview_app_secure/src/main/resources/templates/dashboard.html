@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="dashboard-body">
+
+<!-- Top Dark Blue Bar -->
+<div class="top-bar">
+
+<h1 class="logo-title">
+Smart Interview Management System
+</h1>
+
+<a href="/logout" class="logout-btn">
+🚪 Logout
+</a>
+
+</div>
+
+
+<div class="dashboard-wrapper">
+
+<a th:href="@{/register}" class="dash-link">
+<div class="dash-box blue">
+
+<div class="dash-icon">📝</div>
+
+<div class="dash-text">
+<h3>Register Candidate</h3>
+<p>Add new candidate to system</p>
+</div>
+
+</div>
+</a>
+
+
+<a th:href="@{/candidates}" class="dash-link">
+<div class="dash-box green">
+
+<div class="dash-icon">👨‍💼</div>
+
+<div class="dash-text">
+<h3>Candidate List</h3>
+<p>View all registered candidates</p>
+</div>
+
+</div>
+</a>
+
+
+<a th:href="@{/candidates}" class="dash-link">
+<div class="dash-box orange">
+
+<div class="dash-icon">📅</div>
+
+<div class="dash-text">
+<h3>Schedule Interview</h3>
+<p>Plan candidate interviews</p>
+</div>
+
+</div>
+</a>
+
+
+<a th:href="@{/interviews}" class="dash-link">
+<div class="dash-box dark">
+
+<div class="dash-icon">📋</div>
+
+<div class="dash-text">
+<h3>Interview List</h3>
+<p>Check interview schedules</p>
+</div>
+
+</div>
+</a>
+
+
+<a th:href="@{/results}" class="dash-link">
+<div class="dash-box purple">
+
+<div class="dash-icon">🎯</div>
+
+<div class="dash-text">
+<h3>Results</h3>
+<p>View candidate results</p>
+</div>
+
+</div>
+</a>
+
+</div>
+
+</body>
+</html>

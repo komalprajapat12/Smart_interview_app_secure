@@ -1,0 +1,50 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Selected</title>
+</head>
+
+<body>
+
+<h1 style="color:green;">
+🎉 Congratulations! You are Selected!
+</h1>
+
+<p>We are happy to inform you that you have cleared the interview.</p>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Selected</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="result-body">
+
+<div class="result-box selected-box">
+
+<h1 class="result-title success">
+🎉 Congratulations!
+</h1>
+
+<p class="result-message">
+You are <b>Selected</b>! <br>
+We are happy to inform you that you have cleared the interview.
+</p>
+
+<a th:href="@{/}" class="result-btn">
+Go to Login
+</a>
+
+</div>
+
+</body>
+
+</html>

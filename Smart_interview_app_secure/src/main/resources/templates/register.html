@@ -1,0 +1,94 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Register Candidate</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h2>Candidate Registration</h2>
+
+<form th:action="@{/registerCandidate}" th:object="${candidate}" method="post">
+
+<input type="text" th:field="*{name}" placeholder="Name">
+
+<input type="email" th:field="*{email}" placeholder="Email">
+
+<input type="password" th:field="*{password}" placeholder="Password">
+
+<input type="text" th:field="*{phone}" placeholder="Phone">
+
+<input type="text" th:field="*{qualification}" placeholder="Qualification">
+
+<button type="submit">Register</button>
+
+</form>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register Candidate</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="candidate-body">
+
+<div class="candidate-container">
+
+    <div class="candidate-box">
+
+        <h2>Candidate Registration</h2>
+
+        <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+        <form th:action="@{/registerCandidate}"
+              th:object="${candidate}"
+              method="post">
+
+            <input type="text"
+                   th:field="*{name}"
+                   placeholder="Name">
+
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Email">
+
+            <input type="password"
+                   th:field="*{password}"
+                   placeholder="Password">
+
+            <input type="text"
+                   th:field="*{phone}"
+                   placeholder="Phone">
+
+            <input type="text"
+                   th:field="*{qualification}"
+                   placeholder="Qualification">
+
+            <button type="submit"
+                    class="candidate-btn">
+
+Register Candidate
+
+</button>
+
+        </form>
+
+        <!-- Admin Register Button -->
+
+        <a th:href="@{/registerInterviewer}"
+           class="admin-register-btn">
+
+Register Admin / Interviewer
+
+</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

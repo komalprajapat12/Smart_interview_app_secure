@@ -1,0 +1,130 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Edit Interview</title>
+</head>
+
+<body>
+
+<h2>Update Interview</h2>
+
+<form th:action="@{/updateInterview}" th:object="${interview}" method="post">
+
+<input type="hidden" th:field="*{id}">
+
+<label>Candidate Name</label>
+<input type="text" th:field="*{candidateName}" readonly>
+
+<label>Email</label>
+<input type="text" th:field="*{candidateEmail}" readonly>
+
+<label>Date</label>
+<input type="date" th:field="*{date}">
+
+<label>Time</label>
+<input type="time" th:field="*{time}">
+
+<label>Interviewer</label>
+<input type="text" th:field="*{interviewer}">
+
+<label>Meeting Link</label>
+<input type="text" th:field="*{meetingLink}">
+
+<label>Status</label>
+<select th:field="*{status}">
+<option value="Pending">Pending</option>
+<option value="Selected">Selected</option>
+<option value="Rejected">Rejected</option>
+</select>
+
+<button type="submit">Update</button>
+
+</form>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Edit Interview</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="form-body">
+
+<div class="form-container">
+
+<div class="form-header">
+
+<a th:href="@{/interviews}" class="back-btn">
+⬅ Back
+</a>
+
+<h2>✏️ Update Interview</h2>
+
+</div>
+
+<form th:action="@{/updateInterview}" 
+      th:object="${interview}" 
+      method="post"
+      class="schedule-form">
+
+<input type="hidden" th:field="*{id}">
+
+<label>👤 Candidate Name</label>
+<input type="text" 
+       th:field="*{candidateName}" 
+       readonly>
+
+<label>📧 Email</label>
+<input type="text" 
+       th:field="*{candidateEmail}" 
+       readonly>
+
+<label>📅 Date</label>
+<input type="date" 
+       th:field="*{date}">
+
+<label>⏰ Time</label>
+<input type="time" 
+       th:field="*{time}">
+
+<label>🧑‍💼 Interviewer</label>
+<input type="text" 
+       th:field="*{interviewer}">
+
+<label>🔗 Meeting Link</label>
+<input type="text" 
+       th:field="*{meetingLink}">
+
+<label>📊 Status</label>
+
+<select th:field="*{status}">
+
+<option value="Pending">
+⏳ Pending
+</option>
+
+<option value="Selected">
+🎯 Selected
+</option>
+
+<option value="Rejected">
+❌ Rejected
+</option>
+
+</select>
+
+<button type="submit" class="schedule-btn">
+Update Interview
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

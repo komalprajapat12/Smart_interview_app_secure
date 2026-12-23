@@ -1,0 +1,117 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Login</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+<h2>Smart Interview System Login</h2>
+
+<form th:action="@{/login}" method="post">
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Password</label>
+<input type="password" name="password" required>
+
+<label>Login As</label>
+<select name="role">
+<option value="USER">Candidate</option>
+<option value="ADMIN">Admin</option>
+</select>
+
+<button type="submit">Login</button>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+</form>
+
+<a th:href="@{/register}">Register Candidate</a>
+
+</div>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+ <head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ </head>
+
+ <body class="login-body">
+
+    <div class="login-container">
+
+    <div class="login-box">
+
+    <div class="login-container">
+
+ <h2>Smart Interview System Login</h2>
+
+ <form th:action="@{/login}" method="post">
+
+ <label>Email</label>
+  <div class="input-box">
+    <span class="icon">📧</span>
+ <input type="email" name="email" placeholder="Enter Email" required>
+  </div>
+
+  <label>Password</label>
+  <div class="input-box">
+    <span class="icon">🔒</span>
+   <input type="password" name="password" placeholder="Enter Password" required>
+ </div>
+
+  <label>Login As</label>
+  <div class="input-box">
+    <select name="role" id="roleSelect">
+      <option value="USER">Candidate</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+  </div>
+
+  <div id="employeeIdBox" style="display:none;">
+    <label>Interviewer ID</label>
+    <div class="input-box">
+      <span class="icon">🪪</span>
+      <input type="text" name="employeeId" id="employeeId" placeholder="Company Employee ID">
+    </div>
+  </div>
+
+ <button type="submit">Login</button>
+
+ <p th:if="${param.error}" class="error">Invalid email, password, role or Interviewer ID.</p>
+
+ <script>
+   const roleSelect = document.getElementById('roleSelect');
+   const box = document.getElementById('employeeIdBox');
+   const idInput = document.getElementById('employeeId');
+   function toggleId() {
+     const admin = roleSelect.value === 'ADMIN';
+     box.style.display = admin ? 'block' : 'none';
+     idInput.required = admin;
+   }
+   roleSelect.addEventListener('change', toggleId);
+   toggleId();
+ </script>
+
+ </form>
+
+ <a th:href="@{/register}">Register Candidate</a>
+
+ </div>
+             
+ </div>
+
+ </div>
+
+</body>
+</html>

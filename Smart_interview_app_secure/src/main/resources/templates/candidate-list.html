@@ -1,0 +1,132 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Candidates</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="candidate-body">
+
+<div class="candidate-container">
+
+<div class="header-bar">
+
+<h2>Candidate List</h2>
+
+<a th:href="@{/adminDashboard}" class="back-btn">
+⬅ Back
+</a>
+
+</div>
+
+<table class="candidate-table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Qualification</th>
+<th>Actions</th>
+</tr>
+
+<tr th:each="c : ${candidates}">
+
+<td th:text="${c.id}"></td>
+<td th:text="${c.name}"></td>
+<td th:text="${c.email}"></td>
+<td th:text="${c.phone}"></td>
+<td th:text="${c.qualification}"></td>
+
+<td class="action-buttons">
+
+<a th:href="@{/scheduleInterview/{id}(id=${c.id})}" 
+class="btn add-btn">
+Add
+</a>
+
+<a th:href="@{/deleteCandidate/{id}(id=${c.id})}" 
+class="btn delete-btn">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Candidates</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="candlist-body">
+
+<div class="candlist-container">
+
+<div class="candlist-header">
+
+<h2 class="candlist-title">
+👨‍💼 Candidate List
+</h2>
+
+<a th:href="@{/adminDashboard}" 
+class="candlist-back-btn">
+⬅ Back
+</a>
+
+</div>
+
+<table class="candlist-table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Qualification</th>
+<th>Actions</th>
+</tr>
+
+<tr th:each="c : ${candidates}">
+
+<td th:text="${c.id}"></td>
+<td th:text="${c.name}"></td>
+<td th:text="${c.email}"></td>
+<td th:text="${c.phone}"></td>
+<td th:text="${c.qualification}"></td>
+
+<td class="candlist-actions">
+
+<a th:href="@{/scheduleInterview/{id}(id=${c.id})}" 
+class="candlist-btn add-btn">
+➕ Add
+</a>
+
+<a th:href="@{/deleteCandidate/{id}(id=${c.id})}" 
+class="candlist-btn delete-btn">
+🗑 Delete
+</a>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>

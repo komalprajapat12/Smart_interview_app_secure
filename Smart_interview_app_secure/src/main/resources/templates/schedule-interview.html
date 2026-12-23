@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Schedule Interview</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="form-body">
+
+<div class="form-container">
+
+<div class="form-header">
+
+<a th:href="@{/adminDashboard}" class="back-btn">
+⬅ Back
+</a>
+
+<h2>📅 Schedule Interview</h2>
+
+</div>
+
+<form th:action="@{/saveInterview}" 
+      th:object="${interview}" 
+      method="post"
+      class="schedule-form">
+
+<input type="text"
+       th:field="*{candidateName}"
+       placeholder="👤 Candidate Name">
+
+<input type="email"
+       th:field="*{candidateEmail}"
+       placeholder="📧 Candidate Email">
+
+<input type="date"
+       th:field="*{date}">
+
+<input type="time"
+       th:field="*{time}">
+
+<input type="text"
+       th:field="*{interviewer}"
+       placeholder="🧑‍💼 Interviewer Name">
+
+<input type="text"
+       th:field="*{meetingLink}"
+       placeholder="🔗 Meeting Link">
+
+<select th:field="*{status}">
+
+<option value="Pending">
+⏳ Pending
+</option>
+
+<option value="Selected">
+🎯 Selected
+</option>
+
+<option value="Rejected">
+❌ Rejected
+</option>
+
+</select>
+
+<button type="submit" class="schedule-btn">
+Schedule Interview
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Your result is still pending...</h2>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Pending</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="result-body">
+
+<div class="result-box pending-box">
+
+<h1 class="result-title pending">
+⏳ Result Pending
+</h1>
+
+<p class="result-message">
+
+Your interview result is still under review. <br>
+Please check again later.
+
+</p>
+
+<a th:href="@{/}" class="result-btn">
+Back to Login
+</a>
+
+</div>
+
+</body>
+
+</html>

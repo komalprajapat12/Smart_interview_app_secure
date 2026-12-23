@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Register Interviewer</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/style.css}">
+
+</head>
+
+<body class="interviewer-body">
+
+<div class="interviewer-container">
+
+<div class="interviewer-box">
+
+<h2>Register Interviewer</h2>
+
+<form th:action="@{/saveInterviewer}"
+      th:object="${interviewer}"
+      method="post">
+
+<input type="text"
+       th:field="*{name}"
+       placeholder="Name">
+
+<input type="email"
+       th:field="*{email}"
+       placeholder="Email">
+
+<input type="text"
+       th:field="*{employeeId}"
+       placeholder="Interviewer / Employee ID">
+
+<input type="password"
+       th:field="*{password}"
+       placeholder="Password (min 8 characters)">
+
+<input type="password"
+       name="inviteCode"
+       placeholder="Company Invite Code"
+       required>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<button type="submit"
+        class="interviewer-btn">
+
+Register Interviewer
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

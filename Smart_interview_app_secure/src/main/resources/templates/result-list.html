@@ -1,0 +1,137 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Results</title>
+</head>
+
+<body>
+<a th:href="@{/adminDashboard}">⬅ Back</a>
+<h2>Interview Results</h2>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr th:each="i : ${interviews}">
+
+<td th:text="${i.candidateName}"></td>
+<td th:text="${i.candidateEmail}"></td>
+
+<td th:text="${i.status}"></td>
+
+<td>
+<form th:action="@{/updateResult}" method="post">
+
+<input type="hidden" name="id" th:value="${i.id}"/>
+
+<select name="status">
+<option value="Pending">Pending</option>
+<option value="Selected">Selected</option>
+<option value="Rejected">Rejected</option>
+</select>
+
+<button type="submit">Update</button>
+
+</form>
+</td>
+
+</tr>
+
+</table>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Results</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="table-body">
+
+<div class="table-container">
+
+<div class="table-header">
+
+<a th:href="@{/adminDashboard}" class="back-btn">
+⬅ Back
+</a>
+
+<h2>📊 Interview Results</h2>
+
+</div>
+
+<table class="result-table">
+
+<tr>
+
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+<tr th:each="i : ${interviews}">
+
+<td th:text="${i.candidateName}"></td>
+
+<td th:text="${i.candidateEmail}"></td>
+
+<td>
+
+<span class="status-text"
+      th:text="${i.status}">
+</span>
+
+</td>
+
+<td>
+
+<form th:action="@{/updateResult}" method="post">
+
+<input type="hidden"
+       name="id"
+       th:value="${i.id}"/>
+
+<select name="status">
+
+<option value="Pending">
+⏳ Pending
+</option>
+
+<option value="Selected">
+🎯 Selected
+</option>
+
+<option value="Rejected">
+❌ Rejected
+</option>
+
+</select>
+
+<button type="submit" class="update-btn">
+Update
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
